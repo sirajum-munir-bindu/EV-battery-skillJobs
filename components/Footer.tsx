@@ -2,12 +2,43 @@
 
 import React from "react";
 import Image from "next/image";
-import { Mail, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const institutionalPartners = [
+    {
+      name: "Daffodil International University",
+      shortName: "Daffodil Int. University",
+      role: "Host Academic Institution",
+      src: "/logos/diu-logo.png",
+      alt: "Daffodil International University Crest Logo",
+    },
+    {
+      name: "Department of Robotics & Mechatronics Engineering",
+      shortName: "Department of RME",
+      role: "Mechatronics & Lab Partner",
+      src: "/logos/rme-logo.jpg",
+      alt: "Department of RME Daffodil International University Logo",
+    },
+    {
+      name: "Industrial Innovation Centre (DIU)",
+      shortName: "Industrial Innovation Centre",
+      role: "Technology & Incubation",
+      src: "/logos/iic-logo.png",
+      alt: "Industrial Innovation Centre Daffodil International University Logo",
+    },
+    {
+      name: "Greenery Institute of Science & Technology",
+      shortName: "Greenery Institute",
+      role: "Clean Tech & Research Partner",
+      src: "/logos/greenery-logo.jpg",
+      alt: "Greenery Institute of Science & Technology Logo",
+    },
+  ];
 
   return (
     <footer className="bg-[#080B0F] border-t border-white/10 text-softGrey pt-16 pb-12 relative">
@@ -38,6 +69,30 @@ export default function Footer() {
             <p className="text-xs text-softGrey/80 leading-relaxed mb-6 max-w-sm">
               Bangladesh&apos;s strategic institutional initiative dedicated to automotive intelligence, electric mobility, advanced battery technology, charging infrastructure and industry-driven workforce development.
             </p>
+
+            {/* Quick Institutional Partner Badges */}
+            <div className="space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey/60 block">
+                Institutional Affiliations
+              </span>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                {institutionalPartners.map((partner, idx) => (
+                  <div
+                    key={idx}
+                    title={`${partner.name} — ${partner.role}`}
+                    className="relative w-9 h-9 rounded-lg bg-white p-1 border border-white/10 shadow-sm flex items-center justify-center hover:scale-110 hover:border-ecoGreen transition-all cursor-pointer"
+                  >
+                    <Image
+                      src={partner.src}
+                      alt={partner.alt}
+                      width={36}
+                      height={36}
+                      className="object-contain w-full h-full"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Nav Column 1 */}
@@ -107,6 +162,53 @@ export default function Footer() {
                 <a href="#contact" className="hover:text-ecoGreen transition-colors">Contact Steering Team</a>
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Institutional & Partner Ecosystem Section */}
+        <div className="py-10 border-b border-white/5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-ecoGreen font-semibold block">
+                Collaborative Framework
+              </span>
+              <h3 className="text-sm font-bold text-white uppercase font-heading tracking-wide">
+                Institutional & Research Partners
+              </h3>
+            </div>
+            <p className="text-xs text-softGrey/60 font-mono">
+              Strategic Academic & Industrial Alliance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {institutionalPartners.map((partner, index) => (
+              <div
+                key={index}
+                className="bg-[#0D1117]/80 hover:bg-[#0D1117] border border-white/10 hover:border-ecoGreen/50 rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 group shadow-lg"
+              >
+                <div className="relative w-12 h-12 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition-transform">
+                  <Image
+                    src={partner.src}
+                    alt={partner.alt}
+                    width={48}
+                    height={48}
+                    className="object-contain w-full h-full"
+                  />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs font-bold text-white uppercase font-heading tracking-tight truncate group-hover:text-ecoGreen transition-colors">
+                    {partner.shortName}
+                  </span>
+                  <span className="text-[11px] text-softGrey/80 font-sans line-clamp-1 leading-snug">
+                    {partner.name}
+                  </span>
+                  <span className="text-[9px] font-mono text-ecoGreen uppercase tracking-wider mt-0.5 font-medium">
+                    {partner.role}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
