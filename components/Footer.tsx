@@ -44,7 +44,7 @@ export default function Footer() {
     <footer className="bg-[#080B0F] border-t border-white/10 text-softGrey pt-16 pb-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/5">
-          {/* Brand Column */}
+          {/* Brand & Partner Column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3.5 mb-4">
               <div className="relative w-12 h-10 rounded-lg overflow-hidden border border-white/10 bg-[#0D1117] p-0.5 shadow-lg flex items-center justify-center">
@@ -70,25 +70,43 @@ export default function Footer() {
               Bangladesh&apos;s strategic institutional initiative dedicated to automotive intelligence, electric mobility, advanced battery technology, charging infrastructure and industry-driven workforce development.
             </p>
 
-            {/* Quick Institutional Partner Badges */}
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey/60 block">
-                Institutional Affiliations
-              </span>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                {institutionalPartners.map((partner, idx) => (
+            {/* Collaborative Framework / Institutional & Research Partners Section */}
+            <div className="pt-4 border-t border-white/5 space-y-3">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-ecoGreen font-semibold block">
+                  Collaborative Framework
+                </span>
+                <h4 className="text-xs sm:text-sm font-bold text-white uppercase font-heading tracking-wide">
+                  Institutional & Research Partners
+                </h4>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {institutionalPartners.map((partner, index) => (
                   <div
-                    key={idx}
-                    title={`${partner.name} — ${partner.role}`}
-                    className="relative w-9 h-9 rounded-lg bg-white p-1 border border-white/10 shadow-sm flex items-center justify-center hover:scale-110 hover:border-ecoGreen transition-all cursor-pointer"
+                    key={index}
+                    className="bg-[#0D1117] hover:bg-[#121820] border border-white/10 hover:border-ecoGreen/50 rounded-xl p-2.5 sm:p-3 flex items-center gap-3 transition-all duration-300 group shadow-md"
                   >
-                    <Image
-                      src={partner.src}
-                      alt={partner.alt}
-                      width={36}
-                      height={36}
-                      className="object-contain w-full h-full"
-                    />
+                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform">
+                      <Image
+                        src={partner.src}
+                        alt={partner.alt}
+                        width={44}
+                        height={44}
+                        className="object-contain w-full h-full"
+                      />
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-[11px] sm:text-xs font-bold text-white uppercase font-heading tracking-tight truncate group-hover:text-ecoGreen transition-colors">
+                        {partner.shortName}
+                      </span>
+                      <span className="text-[10px] sm:text-[11px] text-softGrey/80 font-sans truncate leading-tight">
+                        {partner.name}
+                      </span>
+                      <span className="text-[8px] sm:text-[9px] font-mono text-ecoGreen uppercase tracking-wider mt-0.5 font-medium">
+                        {partner.role}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -162,53 +180,6 @@ export default function Footer() {
                 <a href="#contact" className="hover:text-ecoGreen transition-colors">Contact Steering Team</a>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Institutional & Partner Ecosystem Section */}
-        <div className="py-10 border-b border-white/5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-6">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-ecoGreen font-semibold block">
-                Collaborative Framework
-              </span>
-              <h3 className="text-sm font-bold text-white uppercase font-heading tracking-wide">
-                Institutional & Research Partners
-              </h3>
-            </div>
-            <p className="text-xs text-softGrey/60 font-mono">
-              Strategic Academic & Industrial Alliance
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {institutionalPartners.map((partner, index) => (
-              <div
-                key={index}
-                className="bg-[#0D1117]/80 hover:bg-[#0D1117] border border-white/10 hover:border-ecoGreen/50 rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 group shadow-lg"
-              >
-                <div className="relative w-12 h-12 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition-transform">
-                  <Image
-                    src={partner.src}
-                    alt={partner.alt}
-                    width={48}
-                    height={48}
-                    className="object-contain w-full h-full"
-                  />
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <span className="text-xs font-bold text-white uppercase font-heading tracking-tight truncate group-hover:text-ecoGreen transition-colors">
-                    {partner.shortName}
-                  </span>
-                  <span className="text-[11px] text-softGrey/80 font-sans line-clamp-1 leading-snug">
-                    {partner.name}
-                  </span>
-                  <span className="text-[9px] font-mono text-ecoGreen uppercase tracking-wider mt-0.5 font-medium">
-                    {partner.role}
-                  </span>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
