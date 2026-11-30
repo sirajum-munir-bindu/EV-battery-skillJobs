@@ -9,6 +9,11 @@ export interface ConsultancyService {
   description: string;
 }
 
+export interface CertificationCategory {
+  category: string;
+  items: string[];
+}
+
 export interface TeamMember {
   id: string;
   name: string;
@@ -26,6 +31,7 @@ export interface TeamMember {
   experienceList?: ExperienceItem[];
   experience: string[];
   academicQualifications?: string[];
+  certifications?: CertificationCategory[];
   startupAndTrackRecord?: {
     ventureScaling: string;
     internationalProjects: string;
@@ -33,6 +39,7 @@ export interface TeamMember {
   contributions: string[];
   linkedin: string;
   email: string;
+  cvPdfUrl?: string;
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -166,5 +173,109 @@ export const TEAM_MEMBERS: TeamMember[] = [
     ],
     linkedin: "https://www.linkedin.com",
     email: "ril@daffodilvarsity.edu.bd"
+  },
+  {
+    id: "operations-director-gist",
+    name: "SHAHANUR ALOM ZIBON",
+    designation: "Head of Operations, Skill Jobs (Daffodil Group) | Vice Principal, Greenery Institute of Science & Technology (GIST)",
+    organization: "Skill Jobs / GIST (Daffodil Group)",
+    portrait: "/shahanur-alom-zibon.jpg",
+    phone: "+880 1717-736849",
+    location: "Dhaka, Bangladesh",
+    shortBio: "Operations, business development, and workforce-strategy leader with 13+ years of experience across corporate operations, talent acquisition, engineering systems, and green energy training.",
+    fullBio: "Operations, business development, and workforce-strategy leader with 13+ years of experience across corporate operations, talent acquisition, engineering systems, and green energy training. Combines an Electronics & Communication Engineering (ECE) foundation, an MBA in MIS, and an MA in International Relations with executive leadership at Skill Jobs (Daffodil Group) and Greenery Institute of Science & Technology (GIST).",
+    consultancyProposition: "Partnering with renewable energy enterprises, EV charging & solar EPC companies, and technical institutions to build industry-integrated training programs, practical labs, corporate talent pipelines, and scalable operations.",
+    consultancyServices: [
+      {
+        title: "1. Green Energy & EV Workforce Development",
+        description: "Designing and operating industry-focused training programs in Solar PV, EV Charging Technology, and HVAC/MEP systems."
+      },
+      {
+        title: "2. Institutional Setup & Lab Operations",
+        description: "Planning practical laboratory infrastructure, affiliation/certification readiness, and operational workflows for technical institutes."
+      },
+      {
+        title: "3. Corporate Talent & Industrial Linkage",
+        description: "Full-cycle technical talent sourcing, executive search, campus-to-corporate placement, and employer partnerships."
+      },
+      {
+        title: "4. Business Operations & Growth Strategy",
+        description: "End-to-end operational management, CRM/Odoo pipeline setup, B2B proposals, and revenue-driven execution."
+      }
+    ],
+    coreInterests: [
+      "Green Energy & EV Training Operations: Solar PV & EV Charger program execution, lab coordination, and manpower readiness.",
+      "Engineering & Security Systems: ECE foundation, access control, surveillance, and fire detection systems.",
+      "Talent Acquisition & HR Solutions: Executive search, technical recruitment, ATS/CRM workflows, and career counseling.",
+      "Business & Stakeholder Management: Corporate affairs, B2B proposals, university linkage, and Chakri Mela job fairs."
+    ],
+    experienceList: [
+      {
+        role: "Head of Operations (Oct 2020 – Present)",
+        organization: "Skill Jobs (Daffodil Group)",
+        domain: "Promoted Oct 2026; leads operations, corporate training, B2B HR & Chakri Mela"
+      },
+      {
+        role: "Vice Principal (2026 – Present)",
+        organization: "Greenery Institute of Science & Technology (GIST)",
+        domain: "Oversees academic operations, Solar PV & EV Charger training, lab setup & partnerships"
+      },
+      {
+        role: "Training Dev. Executive (Jan 2018 – Mar 2020)",
+        organization: "Rosetta Technologies",
+        domain: "Curriculum design, practical Access Control training & student consultancy"
+      },
+      {
+        role: "Sr. Support Engineer (Dec 2013 – Nov 2016)",
+        organization: "e-Solution, Rampura",
+        domain: "Access control, surveillance & fire detection systems, dealer channels & R&D"
+      }
+    ],
+    academicQualifications: [
+      "Enrolled – M.Eng. in Sustainable Energy and Renewable Engineering | Kasetsart University, Thailand",
+      "MA in International Relations | Jahangirnagar University (CGPA: 3.79/4.00, 2024)",
+      "MBA in Management Information Systems (MIS) | Daffodil International University (CGPA: 3.81/4.00, 2018)",
+      "B.Sc. (Hons.) in Electronics & Communication Engineering (ECE) | National University (1st Class, 65%, 2012)"
+    ],
+    certifications: [
+      {
+        category: "Technical & International Training",
+        items: [
+          "CCNA (New Horizons)",
+          "ACTAtek Certified Access Control Professional (Singapore)",
+          "Chinese Language & Cultural Studies (SIAS International University, China)"
+        ]
+      },
+      {
+        category: "Leadership & Employability",
+        items: [
+          "Professional Skill Development & Employability Skill Development (Daffodil Education Network, 2022)",
+          "I Can Express My Thoughts (Daffodil Institute of Language)"
+        ]
+      }
+    ],
+    expertise: [
+      "Green Energy & EV Workforce Development",
+      "Institutional Setup & Practical Lab Operations",
+      "Corporate Talent Acquisition & Industrial Linkage",
+      "Business Operations & CRM/Odoo Architecture",
+      "Engineering & Access Control Security Systems",
+      "Stakeholder Management & Chakri Mela Job Fairs"
+    ],
+    experience: [
+      "Head of Operations at Skill Jobs (Daffodil Group)",
+      "Vice Principal at Greenery Institute of Science & Technology (GIST)",
+      "Training Development Executive at Rosetta Technologies",
+      "Senior Support Engineer at e-Solution, Rampura"
+    ],
+    contributions: [
+      "Leading operational deployment and green energy workforce initiatives for Skill Jobs & GIST",
+      "Architecting industry-aligned training programs in Solar PV and EV Charging Technology",
+      "Developing institutional lab infrastructure and certification frameworks for technical institutes",
+      "Driving corporate talent placement and strategic B2B university-industry linkages"
+    ],
+    linkedin: "https://www.linkedin.com/in/shahanur-alom-zibon",
+    email: "shahanursaj629@gmail.com",
+    cvPdfUrl: "/shahanur-alom-zibon-cv.pdf"
   }
 ];
