@@ -43,67 +43,73 @@ export default function Footer() {
   return (
     <footer className="bg-[#080B0F] border-t border-white/10 text-softGrey pt-16 pb-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/5">
           {/* Brand & Partner Column */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3.5 mb-4">
-              <div className="relative w-12 h-10 rounded-lg overflow-hidden border border-white/10 bg-[#0D1117] p-0.5 shadow-lg flex items-center justify-center">
-                <Image
-                  src="/logo.jpg"
-                  alt="SkillJobs Daffodil EV R&D Logo"
-                  width={48}
-                  height={40}
-                  className="object-contain w-full h-full"
-                />
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3.5 mb-4">
+                <div className="relative w-12 h-10 rounded-lg overflow-hidden border border-white/10 bg-[#0D1117] p-0.5 shadow-lg flex items-center justify-center">
+                  <Image
+                    src="/logo.jpg"
+                    alt="SkillJobs Daffodil EV R&D Logo"
+                    width={48}
+                    height={40}
+                    className="object-contain w-full h-full"
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold tracking-wider text-white uppercase font-heading">
+                    SkillJobs–Daffodil
+                  </span>
+                  <span className="text-[10px] tracking-widest text-softGrey uppercase font-mono">
+                    Mobility Intelligence & EV R&D Centre
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold tracking-wider text-white uppercase font-heading">
-                  SkillJobs–Daffodil
-                </span>
-                <span className="text-[10px] tracking-widest text-softGrey uppercase font-mono">
-                  Mobility Intelligence & EV R&D Centre
-                </span>
-              </div>
+
+              <p className="text-xs text-softGrey/80 leading-relaxed mb-6 max-w-xl">
+                Bangladesh&apos;s strategic institutional initiative dedicated to automotive intelligence, electric mobility, advanced battery technology, charging infrastructure and industry-driven workforce development.
+              </p>
             </div>
 
-            <p className="text-xs text-softGrey/80 leading-relaxed mb-6 max-w-sm">
-              Bangladesh&apos;s strategic institutional initiative dedicated to automotive intelligence, electric mobility, advanced battery technology, charging infrastructure and industry-driven workforce development.
-            </p>
-
             {/* Collaborative Framework / Institutional & Research Partners Section */}
-            <div className="pt-4 border-t border-white/5 space-y-3">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-ecoGreen font-semibold block">
-                  Collaborative Framework
-                </span>
-                <h4 className="text-xs sm:text-sm font-bold text-white uppercase font-heading tracking-wide">
-                  Institutional & Research Partners
-                </h4>
+            <div className="pt-5 border-t border-white/5 space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-ecoGreen font-semibold block">
+                    Collaborative Framework
+                  </span>
+                  <h4 className="text-xs sm:text-sm font-bold text-white uppercase font-heading tracking-wide">
+                    Institutional & Research Partners
+                  </h4>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Cards Grid: 1 col on mobile phone, 2 cols on tablet/desktop */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                 {institutionalPartners.map((partner, index) => (
                   <div
                     key={index}
-                    className="bg-[#0D1117] hover:bg-[#121820] border border-white/10 hover:border-ecoGreen/50 rounded-xl p-2.5 sm:p-3 flex items-center gap-3 transition-all duration-300 group shadow-md"
+                    className="bg-[#0D1117] hover:bg-[#121820] border border-white/10 hover:border-ecoGreen/50 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3.5 sm:gap-4 transition-all duration-300 group shadow-md"
                   >
-                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform">
+                    {/* Enlarged Logo Container: Prominent on both mobile and web */}
+                    <div className="relative w-20 h-20 sm:w-20 sm:h-20 rounded-xl bg-white p-2 shrink-0 flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition-transform border border-white/10">
                       <Image
                         src={partner.src}
                         alt={partner.alt}
-                        width={44}
-                        height={44}
-                        className="object-contain w-full h-full"
+                        width={80}
+                        height={80}
+                        className="object-contain max-h-full max-w-full"
                       />
                     </div>
-                    <div className="flex flex-col min-w-0">
-                      <span className="text-[11px] sm:text-xs font-bold text-white uppercase font-heading tracking-tight truncate group-hover:text-ecoGreen transition-colors">
+                    <div className="flex flex-col min-w-0 flex-1 justify-center">
+                      <span className="text-xs sm:text-sm font-bold text-white uppercase font-heading tracking-tight group-hover:text-ecoGreen transition-colors leading-tight">
                         {partner.shortName}
                       </span>
-                      <span className="text-[10px] sm:text-[11px] text-softGrey/80 font-sans truncate leading-tight">
+                      <span className="text-[11px] sm:text-xs text-softGrey/80 font-sans leading-tight mt-1 line-clamp-1">
                         {partner.name}
                       </span>
-                      <span className="text-[8px] sm:text-[9px] font-mono text-ecoGreen uppercase tracking-wider mt-0.5 font-medium">
+                      <span className="text-[9px] sm:text-[10px] font-mono text-ecoGreen uppercase tracking-wider mt-1.5 font-semibold leading-none">
                         {partner.role}
                       </span>
                     </div>
@@ -114,7 +120,7 @@ export default function Footer() {
           </div>
 
           {/* Nav Column 1 */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-bold text-white uppercase font-heading tracking-wider mb-4">
               Institutional
             </h4>
@@ -138,7 +144,7 @@ export default function Footer() {
           </div>
 
           {/* Nav Column 2 */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-bold text-white uppercase font-heading tracking-wider mb-4">
               Research & Labs
             </h4>
@@ -162,7 +168,7 @@ export default function Footer() {
           </div>
 
           {/* Nav Column 3 */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-bold text-white uppercase font-heading tracking-wider mb-4">
               Platform & Access
             </h4>
