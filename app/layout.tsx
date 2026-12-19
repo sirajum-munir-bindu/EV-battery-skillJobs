@@ -1,29 +1,63 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { getSiteUrl, SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
+const siteUrl = getSiteUrl();
+
+export const viewport: Viewport = {
+  themeColor: SITE_CONFIG.themeColor,
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre | Intelligent Mobility & EV Innovation",
-  description: "A proposed Bangladesh-based initiative connecting automotive intelligence, EV research, battery technology, charging infrastructure, engineering innovation and workforce development.",
-  keywords: [
-    "SkillJobs",
-    "Daffodil Mechatronics Lab",
-    "Global Mobility",
-    "EV R&D Centre",
-    "Mobility Intelligence",
-    "Bangladesh EV",
-    "Electric Vehicle Battery",
-    "EV-SURE",
-    "MobilityInsight",
-    "MEF"
-  ],
-  authors: [{ name: "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre" }],
+  metadataBase: new URL(siteUrl),
+  applicationName: SITE_CONFIG.shortName,
+  title: {
+    default: SITE_CONFIG.title,
+    template: `%s | ${SITE_CONFIG.shortName}`,
+  },
+  description: SITE_CONFIG.description,
+  keywords: [...SITE_CONFIG.keywords],
+  authors: [{ name: SITE_CONFIG.name, url: siteUrl }],
+  creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: [{ url: "/logo.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/logo.jpg", type: "image/jpeg" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre",
-    description: "Bangladesh's Gateway to Intelligent Mobility and EV Innovation. Research. Engineer. Analyse. Innovate. Commercialise.",
-    siteName: "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre",
-    locale: "en_US",
+    title: SITE_CONFIG.title,
+    description: `${SITE_CONFIG.description} ${SITE_CONFIG.tagline}`,
+    url: siteUrl,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
