@@ -94,6 +94,12 @@ export async function readCourses(): Promise<Course[]> {
   return [...INITIAL_COURSES];
 }
 
+export function isReadOnlyFsError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const code = (err as NodeJS.ErrnoException).code;
+  return code === "EROFS" || code === "EACCES" || code === "EPERM";
+}
+
 export async function writeCourses(courses: Course[]): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   const tempFile = `${COURSES_FILE}.${crypto.randomUUID()}.tmp`;
@@ -152,8 +158,17 @@ export async function saveCourseImage(file: File): Promise<string> {
   }
 
   const filename = `${crypto.randomUUID()}.${ext}`;
-  await fs.mkdir(UPLOADS_DIR, { recursive: true });
-  await fs.writeFile(path.join(UPLOADS_DIR, filename), buffer);
+  try {
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+    await fs.writeFile(path.join(UPLOADS_DIR, filename), buffer);
+  } catch (err) {
+    if (isReadOnlyFsError(err)) {
+      throw new Error(
+        "File uploads cannot be saved on this read-only serverless deployment (Vercel). Connect external storage (e.g. Vercel Blob or Supabase) to upload pictures in production."
+      );
+    }
+    throw err;
+  }
 
   return `/api/course-images/${filename}`;
 }

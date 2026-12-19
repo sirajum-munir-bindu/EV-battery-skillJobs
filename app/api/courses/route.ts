@@ -4,6 +4,7 @@ import { isAdminRequest } from "@/lib/auth";
 import type { Course } from "@/data/courses";
 import {
   deleteCourseImageIfLocal,
+  isReadOnlyFsError,
   normalizeCourseUrl,
   normalizeImageUrl,
   readCourses,
@@ -123,6 +124,15 @@ export async function POST(request: Request) {
       await deleteCourseImageIfLocal(uploadedImagePath);
     }
     console.error("POST /api/courses failed:", err);
+    if (isReadOnlyFsError(err)) {
+      return NextResponse.json(
+        {
+          error:
+            "This deployment uses a read-only filesystem (Vercel), so courses cannot be saved to local files at runtime. Connect a database/storage service (e.g. Vercel Postgres/KV or Supabase) to save changes on Vercel.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to save course on the server." },
       { status: 500 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
 import {
   deleteCourseImageIfLocal,
+  isReadOnlyFsError,
   readCourses,
   writeCourses,
 } from "@/lib/courses-store";
@@ -38,6 +39,15 @@ export async function DELETE(
     return NextResponse.json({ ok: true, courses: updated });
   } catch (err) {
     console.error("DELETE /api/courses/[id] failed:", err);
+    if (isReadOnlyFsError(err)) {
+      return NextResponse.json(
+        {
+          error:
+            "This deployment uses a read-only filesystem (Vercel), so courses cannot be deleted at runtime. Connect a database/storage service to manage courses on Vercel.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json({ error: "Failed to delete course." }, { status: 500 });
   }
 }
