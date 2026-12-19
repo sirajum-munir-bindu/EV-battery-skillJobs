@@ -3,13 +3,13 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
 import type { Course } from "@/data/courses";
 import {
+  createCourse,
   deleteCourseImageIfLocal,
   isReadOnlyFsError,
   normalizeCourseUrl,
   normalizeImageUrl,
   readCourses,
   saveCourseImage,
-  writeCourses,
 } from "@/lib/courses-store";
 
 export const dynamic = "force-dynamic";
@@ -115,9 +115,7 @@ export async function POST(request: Request) {
   };
 
   try {
-    const existing = await readCourses();
-    const updated = [newCourse, ...existing];
-    await writeCourses(updated);
+    const updated = await createCourse(newCourse);
     return NextResponse.json({ course: newCourse, courses: updated }, { status: 201 });
   } catch (err) {
     if (uploadedImagePath) {
@@ -128,7 +126,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "This deployment uses a read-only filesystem (Vercel), so courses cannot be saved to local files at runtime. Connect a database/storage service (e.g. Vercel Postgres/KV or Supabase) to save changes on Vercel.",
+            "Neon database connection is missing. Set DATABASE_URL in Vercel Environment Variables and redeploy so you can save courses.",
         },
         { status: 503 }
       );

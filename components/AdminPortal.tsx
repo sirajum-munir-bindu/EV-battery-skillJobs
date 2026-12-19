@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 
-const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+const MAX_IMAGE_SIZE_BYTES = 4 * 1024 * 1024;
 const ALLOWED_IMAGE_MIME = new Set([
   "image/png",
   "image/jpeg",
@@ -171,7 +171,7 @@ export default function AdminPortal({
     }
 
     if (file.size > MAX_IMAGE_SIZE_BYTES) {
-      setFormError("Image file is too large. Maximum allowed size is 5 MB.");
+      setFormError("Image file is too large. Maximum allowed size is 4 MB.");
       e.target.value = "";
       return;
     }
@@ -676,7 +676,7 @@ export default function AdminPortal({
                             {imageFile ? imageFile.name : "Click to upload a course picture"}
                           </span>
                           <span className="text-[11px] text-softGrey/70">
-                            PNG, JPG, WebP, or GIF (max 5 MB)
+                            PNG, JPG, WebP, or GIF (max 4 MB)
                           </span>
                         </label>
                         {imageFile && (
