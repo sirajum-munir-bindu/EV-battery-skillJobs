@@ -48,7 +48,7 @@ export default function TwitterImage() {
               textTransform: "uppercase",
             }}
           >
-            Bangladesh EV Research & Training
+            EV Battery SkillJobs · Bangladesh EV Research &amp; Training
           </div>
           <div style={{ fontSize: 18, color: "#9CA3AF" }}>
             {SITE_CONFIG.email}

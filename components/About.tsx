@@ -61,7 +61,7 @@ export default function About() {
             Building Bangladesh&apos;s Mobility Intelligence Ecosystem.
           </h2>
           <p className="text-base sm:text-lg text-softGrey leading-relaxed font-editorial">
-            The SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre aims to connect global automotive knowledge with local engineering capabilities, industrial requirements and emerging electric mobility opportunities.
+            EV Battery SkillJobs — the SkillJobs–Daffodil Mobility Intelligence &amp; EV R&amp;D Centre — aims to connect global automotive knowledge with local engineering capabilities, EV battery research, industrial requirements, and emerging electric mobility opportunities.
           </p>
         </div>
 

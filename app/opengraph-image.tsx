@@ -48,7 +48,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Bangladesh EV Research & Training
+            EV Battery SkillJobs · Bangladesh EV Research &amp; Training
           </div>
           <div
             style={{

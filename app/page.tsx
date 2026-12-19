@@ -50,6 +50,7 @@ export default async function Home() {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: SITE_CONFIG.name,
+      alternateName: [...SITE_CONFIG.alternateNames],
       url: siteUrl,
       email: SITE_CONFIG.email,
       logo: {
@@ -61,6 +62,14 @@ export default async function Home() {
         "@type": "Country",
         name: "Bangladesh",
       },
+      knowsAbout: [
+        "EV Battery Research",
+        "Battery Management Systems (BMS)",
+        "Electric Vehicle Training",
+        "EV Charging Infrastructure",
+        "Mobility Intelligence",
+        "EV Powertrain Engineering",
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         email: SITE_CONFIG.email,
@@ -82,7 +91,8 @@ export default async function Home() {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: SITE_CONFIG.name,
+      name: SITE_CONFIG.shortName,
+      alternateName: [...SITE_CONFIG.alternateNames, SITE_CONFIG.name],
       description: SITE_CONFIG.description,
       inLanguage: "en",
       publisher: {

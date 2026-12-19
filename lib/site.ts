@@ -25,17 +25,30 @@ export function getSiteUrl(): string {
 
 export const SITE_CONFIG = {
   name: "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre",
-  shortName: "SkillJobs–Daffodil EV R&D",
+  shortName: "EV Battery SkillJobs",
+  alternateNames: [
+    "EV Battery SkillJobs",
+    "EV Battery Skill Jobs",
+    "SkillJobs EV Battery",
+    "Skill Jobs EV Battery",
+    "SkillJobs–Daffodil EV R&D Centre",
+  ],
   title:
-    "SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre | EV Innovation & Training in Bangladesh",
+    "EV Battery SkillJobs | SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre",
   description:
-    "Bangladesh's mobility intelligence and EV R&D initiative uniting automotive research, battery technology, charging infrastructure, engineering innovation, and industry-driven EV training courses.",
+    "EV Battery SkillJobs (Skill Jobs) — SkillJobs–Daffodil Mobility Intelligence & EV R&D Centre in Bangladesh for EV battery research, diagnostics, charging infrastructure, and certified EV training courses.",
   tagline: "Research. Engineer. Analyse. Innovate. Commercialise.",
   email: "EV-battery@skill.jobs",
   locale: "en_US",
   themeColor: "#0D1117",
   keywords: [
+    "EV Battery SkillJobs",
+    "EV Battery Skill Jobs",
+    "ev battery skill jobs",
+    "SkillJobs EV Battery",
+    "Skill Jobs EV Battery",
     "SkillJobs",
+    "EV-battery@skill.jobs",
     "Daffodil International University",
     "Daffodil Mechatronics Lab",
     "EV R&D Centre Bangladesh",

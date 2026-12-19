@@ -28,14 +28,14 @@ export default function Hero() {
           <div className="relative w-6 h-5 overflow-hidden rounded">
             <Image
               src="/logo.jpg"
-              alt="Logo emblem"
+              alt="EV Battery SkillJobs Daffodil logo"
               width={24}
               height={20}
               className="object-contain w-full h-full"
             />
           </div>
           <span className="text-xs uppercase tracking-widest text-ecoGreen font-mono font-medium">
-            Strategic Research & Engineering Initiative
+            EV Battery SkillJobs · Research &amp; Engineering Initiative
           </span>
         </div>
 
@@ -51,7 +51,7 @@ export default function Hero() {
 
         {/* Short Description */}
         <p className="text-xs sm:text-base text-softGrey/85 max-w-2xl leading-relaxed mb-8 sm:mb-10">
-          An integrated research and innovation initiative dedicated to automotive intelligence, electric mobility, battery technology, charging infrastructure and industry-driven workforce development.
+          EV Battery SkillJobs (SkillJobs–Daffodil) is an integrated research and innovation initiative dedicated to EV battery technology, automotive intelligence, charging infrastructure, and industry-driven workforce development in Bangladesh.
         </p>
 
         {/* CTA Buttons */}
