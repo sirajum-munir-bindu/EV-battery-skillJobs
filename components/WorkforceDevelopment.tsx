@@ -2,6 +2,7 @@
 
 import React from "react";
 import { WORKFORCE_PATHWAYS } from "@/data/content";
+import CoursesSection from "@/components/CoursesSection";
 import { GraduationCap, Briefcase, Award, CheckCircle } from "lucide-react";
 
 export default function WorkforceDevelopment() {
@@ -58,6 +59,9 @@ export default function WorkforceDevelopment() {
             </div>
           ))}
         </div>
+
+        {/* Courses & Training Programs (with Add Course Option) */}
+        <CoursesSection />
 
         {/* Career Ecosystem & Certification Pillars Banner */}
         <div className="glass-panel rounded-2xl p-8 sm:p-10 border border-white/10 bg-gradient-to-r from-slateDark/80 via-slateDark/50 to-slateDark/80">

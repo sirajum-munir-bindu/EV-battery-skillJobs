@@ -21,17 +21,19 @@ export default function Navbar() {
         "research-areas",
         "rd-lab",
         "our-people",
+        "courses",
         "platform",
         "partnership",
         "contact",
       ];
 
-      const scrollPosition = window.scrollY + 100;
+      const scrollPosition = window.scrollY + 120;
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const height = rect.height;
           if (scrollPosition >= top && scrollPosition < top + height) {
             setActiveSection(sectionId);
             break;
@@ -63,6 +65,7 @@ export default function Navbar() {
     { label: "Research Areas", href: "#research-areas", id: "research-areas" },
     { label: "R&D Lab", href: "#rd-lab", id: "rd-lab" },
     { label: "Our People", href: "#our-people", id: "our-people" },
+    { label: "Courses", href: "#courses", id: "courses" },
     { label: "Platform", href: "#platform", id: "platform" },
     { label: "Partnership", href: "#partnership", id: "partnership" },
     { label: "Contact", href: "#contact", id: "contact" },
@@ -75,7 +78,7 @@ export default function Navbar() {
     setTimeout(() => {
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
-        const headerOffset = 70;
+        const headerOffset = 84;
         const elementPosition = targetElement.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
         window.scrollTo({
@@ -127,7 +130,7 @@ export default function Navbar() {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center space-x-6">
+            <nav className="hidden xl:flex items-center space-x-4 2xl:space-x-6">
               {navLinks.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -138,7 +141,7 @@ export default function Navbar() {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className={`text-[11px] uppercase tracking-wider font-semibold transition-all relative py-1.5 ${
+                    className={`text-[11px] uppercase tracking-wider font-semibold transition-all relative py-1.5 whitespace-nowrap ${
                       isActive
                         ? "text-ecoGreen font-bold"
                         : "text-softGrey hover:text-white"
